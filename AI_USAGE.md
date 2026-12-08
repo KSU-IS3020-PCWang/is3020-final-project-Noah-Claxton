@@ -7,12 +7,12 @@ keeping a program running. I started by identifying the main problems I wanted t
 
 ## AI Tools Used
 
-The main AI tool I used was OpenAI ChatGPT. I used it to help reviwe the Python application, explain parts of the code, troubleshoot questions about running the program in PyCharm, and grammar correct project documentation.
+The main AI tool I used was OpenAI ChatGPT. I used it to help review the Python application, explain parts of the code, troubleshoot questions about running the program in PyCharm, and correct grammar in project documentation.
 
 
 ## Improvements Requested
 
-After deciding on the original application features, I asked ChatGPT to help include several additional functions. The first improvement was making the maintenance list a required feature. I wanted an easy way to identify equipment marked as needing repair or replacement instead of searching through the entire inventory. This was also suggested by my teacher, however I saw it late and decided to add it. The second improvement was a player lookup feature. This would allow an operations directer or someone from their team to enter a player's name or number and see all equipment currently assigned to that player. The third improvement was an end-of-season report. This report would identify equipment that had not been returned and show which players were responsible for those items. I also requested that the additional code stay within the Python concepts I had learned in IS 3020 rather than using advanced programming techniques.
+After deciding on the original application features, I asked ChatGPT to help include several additional functions. The first improvement was making the maintenance list a required feature. I wanted an easy way to identify equipment marked as needing repair or replacement instead of searching through the entire inventory. This was also suggested by my teacher, however I saw it late and decided to add it. The second improvement was a player lookup feature. This would allow an operations director or someone from their team to enter a player's name or number and see all equipment currently assigned to that player. The third improvement was an end-of-season report. This report would identify equipment that had not been returned and show which players were responsible for those items. I also requested that the additional code stay within the Python concepts I had learned in IS 3020 rather than using advanced programming techniques.
 
 
 ## Changes Accepted
@@ -36,3 +36,9 @@ One important decision was to keep the application simple rather than expanding 
 ## What I Learned
 
 This project helped me better understand how the Python concepts we learned in class can be combined to create a useful application. Instead of writing a program that only performs one task, I worked with a system that allows users to choose different actions through a menu. I learned more about how dictionaries can organize equipment information and how lists can hold multiple records. I also saw how functions make a larger program easier to organize by separating tasks such as adding equipment, searching for items, and recording returns. Another important part was learning how CSV files allow information to be saved and loaded between sessions. When I first ran the application in PyCharm, it displayed a message saying that no inventory file was found. I learned that this was expected because the program was designed to begin with an empty inventory when the CSV file did not exist. Using ChatGPT also showed me why reviewing AI-generated code is important. Even when AI provides a working example, I still need to understand what each function does, how the information is stored, and how different parts of the program work together. Overall, the project helped me connect my experience in football operations with the programming concepts we covered in IS 3020.
+
+## Additional AI-Assisted Review After Baseline Commit
+
+ChatGPT reviewed the uploaded baseline and proposed and implemented these changes in a separate revised copy: docstrings for all functions, comments explaining key logic, required condition assessment when returning equipment, separate ready-to-issue counts, CSV record validation that stops on invalid input files, and save-result feedback that prevents a false success message or exit after a failed save. The menu and six CSV columns remain unchanged. The program still uses basic functions, loops, lists, dictionaries, conditionals, CSV operations and exception handling.
+
+The earlier AI involvement described above occurred before the baseline checkpoint; that checkpoint did not represent an entirely AI-free development process. The additional changes are proposed for student review and acceptance. ChatGPT performed command-line checks; I still need to review the changes and run the final application in PyCharm before submitting.

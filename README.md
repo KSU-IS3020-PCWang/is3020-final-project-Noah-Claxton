@@ -26,9 +26,9 @@ Add equipment: Enter a unique item ID, type, size, and condition; duplicate IDs 
 View inventory: Display all items, including assignment and condition information.
 Search equipment: Find items by exact ID or a partial equipment-type match.
 Assign equipment: Assign an available item in good condition to a player name or number; reject assignments of items already assigned or needing attention.
-Return equipment: Mark an assigned item as available and clear its player field.
+Return equipment: Record the inspected condition, mark the item unassigned, and clear its player field. Invalid condition choices cancel the return.
 Update condition: Mark gear as Good, Needs Repair, or Replace; warn when assigned gear needs attention.
-Inventory summary: Count total, available, assigned, repair, and replacement items, plus totals by equipment type.
+Inventory summary: Count total, unassigned, ready-to-issue, assigned, repair, and replacement items, plus totals by equipment type.
 Maintenance list (required): Display all items marked Needs Repair or Replace.
 Player lookup: List all equipment currently assigned to one player name or number.
 End-of-season report: List all items still assigned and count the total not yet returned.
@@ -41,7 +41,7 @@ Collections: A list holds equipment records in memory; each record is a dictiona
 Conditionals: if, elif, and else handle menu selections, validate input, reject duplicate IDs, and enforce assignment rules.
 Loops: A while True loop shows the menu until the user exits. for loops search, display, count, load, and save records.
 File persistence: Python's built-in csv module uses csv.DictReader to load saved items and csv.DictWriter to save changes. The program saves after updates and when exiting.
-Exception handling: try/except handles missing files (FileNotFoundError) and some reading or writing issues (OSError and KeyError). Invalid menu choices and blank fields are handled with conditional checks rather than exceptions.
+Exception handling: try/except handles missing files (FileNotFoundError) and reading or writing issues (OSError, KeyError, csv.Error, and UnicodeError). Invalid menu choices and blank fields are handled with conditional checks rather than exceptions.
 
 ## Data Files
 
@@ -57,7 +57,7 @@ assigned_to	Player name or number; blank if not assigned
 
 No JSON files or database are used. The CSV is created in the Run configuration's working directory, usually the PyCharm project folder.
 
-## Testing Summary
+## Earlier Testing Summary
 
 | Scenario | Observed outcome |
 |---|---|
@@ -77,4 +77,17 @@ No JSON files or database are used. The CSV is created in the Run configuration'
 
 AI assisted with brainstorming the application scope, revising the initial proposal, testing the initial Python application, adding the maintenance list, player lookup, and end-of-season report, and preparing documentation and basic tests. See AI_USAGE.md for the detailed disclosure. 
 
-Complete `AI_USAGE.md` and summarize the most important AI-assisted improvements here.
+Additional AI-assisted review improved return-condition validation, ready-to-issue counts, CSV validation, save feedback, and function documentation. Invalid CSV data stops the application without saving; failed saves leave changes in memory and allow retrying. A failed write may still damage the CSV, so keep backups. The application records staff assessments; it does not certify equipment safety.
+
+## Final-stage testing
+
+Automated command-line checks by ChatGPT are listed below. Student testing in PyCharm remains pending.
+
+| Scenario | Automated result |
+|---|---|
+| Add records, reject duplicate ID and damaged assignment | Passed |
+| Assign, player lookup, outstanding equipment report | Passed |
+| Invalid return condition, valid damaged return, maintenance and readiness counts | Passed |
+| Restart and verify persisted inventory and cleared assignments | Passed |
+| Invalid CSV header stops program without overwriting file | Passed |
+| Save to a directory returns failure instead of success | Passed |
